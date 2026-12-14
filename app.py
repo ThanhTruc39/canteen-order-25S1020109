@@ -52,3 +52,8 @@ def thanh_toan(tien_khach_dua):
 
 if __name__ == "__main__":
     print("Đặt món căng tin")
+    print("Giỏ trống:", xem_gio_hang())
+    them_vao_gio("M01", 2)
+    them_vao_gio("M03", 1)
+    print("Tổng tiền món:", xem_gio_hang())
+    print("Đặt món căng tin")
