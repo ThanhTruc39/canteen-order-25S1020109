@@ -40,3 +40,10 @@ def thanh_toan(tien_khach_dua):
 
 if __name__ == "__main__":
     print("Đặt món căng tin")
+
+if __name__ == "__main__":
+    print("Đặt món căng tin")
+    print(them_vao_gio("M01", 2))   # True
+    print(them_vao_gio("M01", 3))   # True
+    print(them_vao_gio("M99", 1))   # False
+    print(them_vao_gio("M01", 10))  # False
