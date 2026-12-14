@@ -47,13 +47,29 @@ def xem_gio_hang():
 
 
 def thanh_toan(tien_khach_dua):
-    pass
+    if not gio_hang:
+        return -1
+
+    tong_tien_mon = 0
+    for ma_mon, so_luong in gio_hang.items():
+        for item in mon:
+            if item["ma"] == ma_mon:
+                tong_tien_mon += item["gia"] * so_luong
+                break
+
+    tong_phai_tra = tong_tien_mon + PHI_DONG_GOI
+    if tien_khach_dua < tong_phai_tra:
+        return -1
+
+    for ma_mon, so_luong in gio_hang.items():
+        for item in mon:
+            if item["ma"] == ma_mon:
+                item["con_lai"] -= so_luong
+                break
+
+    gio_hang.clear()
+    return tien_khach_dua - tong_phai_tra
 
 
 if __name__ == "__main__":
-    print("Đặt món căng tin")
-    print("Giỏ trống:", xem_gio_hang())
-    them_vao_gio("M01", 2)
-    them_vao_gio("M03", 1)
-    print("Tổng tiền món:", xem_gio_hang())
     print("Đặt món căng tin")
